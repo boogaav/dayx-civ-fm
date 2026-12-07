@@ -1,0 +1,453 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Count your days of water, food and power. Day X tells you what to fix first."><meta property="og:title" content="Day X"><meta property="og:description" content="Count your days of water, food and power. Day X tells you what to fix first."><meta property="og:image" content="https://dayx.civ.fm/assets/opened.webp"><script src="https://booga-sdk.boogaav.workers.dev/v1.js" data-app="dayx" defer></script><title>Day X</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one job, get early-access sign-ups for the app. Real app screens in the hero, then a counter
+   that gives the visitor their own number with the sign-up directly under it. The hardware is one strip.
+   Tokens are the Day X brand system v3: white, black, one orange. */
+:root{
+  --bg:#ffffff; --surface:#f7f7f8; --line:#ececf1;
+  --ink:#0d0d0d; --ink-2:#6e6e80; --ink-3:#8e8ea0; --on-ink:#ffffff;
+  --signal:#e2551c; --signal-ink:#b4420f; --signal-soft:#fdefe7;
+  --field:#efe8dd;
+  --sans:Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --r-control:12px; --r-card:20px; --r-pill:999px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#111214; --line:#26272b;
+    --ink:#ffffff; --ink-2:#a1a1aa; --ink-3:#71717a; --on-ink:#000000;
+    --signal:#f26a1b; --signal-ink:#f26a1b; --signal-soft:#2a1608;
+    --field:#1a1815; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#111214; --line:#26272b;
+  --ink:#ffffff; --ink-2:#a1a1aa; --ink-3:#71717a; --on-ink:#000000;
+  --signal:#f26a1b; --signal-ink:#f26a1b; --signal-soft:#2a1608;
+  --field:#1a1815; color-scheme:dark;
+}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-0.035em}
+h2{font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-0.03em}
+h3{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.01em}
+.lede{margin:20px auto 0;max-width:36ch;font-size:clamp(19px,2.2vw,24px);line-height:1.35;color:var(--ink-2);text-wrap:balance}
+.small{font-size:13px;line-height:18px;color:var(--ink-2)}
+.center{text-align:center}
+
+/* nav: the name and one action */
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:600;font-size:20px;letter-spacing:-0.04em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:0 28px;border:1px solid var(--ink);border-radius:var(--r-pill);background:var(--ink);color:var(--on-ink);font:600 17px/24px var(--sans);text-decoration:none;cursor:pointer}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn.full{width:100%}
+.btn.quiet{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:default}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+
+.band{padding-block:clamp(56px,8vw,104px)}
+.band + .band{border-top:1px solid var(--line)}
+.kicker{margin-bottom:12px;font-size:15px;line-height:20px;font-weight:500;color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px;margin-top:28px}
+.actions + .small{margin-top:12px}
+
+/* the app's own screens, side by side like a store listing */
+.screens{display:flex;gap:16px;margin-top:clamp(32px,5vw,56px);padding-bottom:8px;overflow-x:auto}
+.screens img{flex:0 0 auto;width:min(230px,62vw);height:auto;border:1px solid var(--line);border-radius:11.3% / 5.2%}
+.screens img:first-child{margin-left:auto}   /* centres the row when it fits, scrolls when it does not */
+.screens img:last-child{margin-right:auto}
+
+/* the counter */
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(32px,5vw,56px);text-align:left}
+.ctl{display:grid;gap:2px;padding-block:12px;border-bottom:1px solid var(--line)}
+.ctl:first-child{border-top:1px solid var(--line)}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600}
+.ctl output{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.ctl input{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.result{display:grid;gap:20px;padding:24px;border-radius:var(--r-card);background:var(--surface)}
+.big{font-size:clamp(56px,8vw,80px);line-height:1;font-weight:600;letter-spacing:-0.03em;padding-block:6px 12px;font-variant-numeric:tabular-nums}
+.big.under{color:var(--signal)}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--signal-soft);color:var(--signal-ink);font-size:13px;line-height:18px;font-weight:500}
+.rows{display:grid;gap:12px}
+.res{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:15px;line-height:20px}
+.res i{display:block;position:relative;height:8px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.res i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:var(--r-pill);background:var(--ink);transition:width .2s ease-out}
+.res.weak i::after{background:var(--signal)}
+.res b{text-align:right;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.tint{padding:16px;border-radius:var(--r-card);background:var(--signal-soft)}
+.tint p{margin-top:4px;font-size:15px;line-height:20px}
+.ask{display:grid;gap:12px}
+.ask input{box-sizing:border-box;width:100%;height:52px;padding:0 16px;border:1px solid var(--ink-3);border-radius:var(--r-control);background:var(--bg);color:var(--ink);font:400 17px/24px var(--sans)}
+.err{font-size:13px;line-height:18px;color:var(--signal-ink)}
+.plan{margin:0;padding-left:22px;display:grid;gap:8px}
+
+/* what the app does */
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);text-align:left}
+.points > div{padding:24px;border-radius:var(--r-card);background:var(--surface)}
+.points p{margin-top:4px;font-size:15px;line-height:20px;color:var(--ink-2)}
+
+/* shop: eight packs, the reserve step that opens under the pack you picked, then the do-it-yourself list */
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);text-align:left}
+.pack{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:12px;border-radius:var(--r-card);background:var(--surface)}
+.pack img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-control);background:var(--field)}
+.pack h3{font-size:17px;line-height:24px}
+.pack p{margin-top:2px;font-size:15px;line-height:20px;color:var(--ink-2)}
+.pack .cat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 2px;font-size:13px;line-height:18px;font-weight:500}
+.pack .buy{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pack .price{font-weight:600;font-variant-numeric:tabular-nums}
+.order{grid-column:1 / -1;padding:20px;border:1px solid var(--ink);border-radius:var(--r-card);background:var(--bg)}
+.order .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.diy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:24px;border-radius:var(--r-card);background:var(--surface);text-align:left}
+.diy p{margin-top:4px;color:var(--ink-2)}
+.nav-links{display:flex;align-items:center;gap:20px}
+
+/* questions */
+.folds{max-width:760px;margin:clamp(24px,4vw,40px) auto 0;border-top:1px solid var(--line);text-align:left}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:400;color:var(--ink-2)}
+details[open] summary::after{content:"\2212"}
+details > p{margin:0 0 20px;max-width:65ch;color:var(--ink-2)}
+
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:13px;line-height:18px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
+
+@media (min-width:900px){.screens img{flex:1 1 0;width:0;min-width:0;max-width:210px}}
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .points{grid-template-columns:minmax(0,1fr)}
+  .order .row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.res i::after{transition:none}}
+</style></head><body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Day X</a>
+    <div class="nav-links">
+      <a class="more" href="#shop">Shop</a>
+      <a class="btn sm" href="#number">Get my plan</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band center" aria-labelledby="h-hero">
+    <div class="wrap">
+      <p class="kicker">Day X for iPhone &middot; coming soon</p>
+      <h1 id="h-hero">How long can your home last on its own?</h1>
+      <p class="lede">Day X counts your days of water, food and power. Then it tells you what to fix first.</p>
+      <div class="actions">
+        <a class="btn" href="#number">Find my number</a>
+      </div>
+      <p class="small">Takes 30 seconds. You do not need to sign up to see it.</p>
+      <div class="screens" tabindex="0" role="group" aria-label="Screens from the Day X app">
+        <img src="assets/screen-result.webp" width="780" height="1688" alt="App screen: on your own, your household lasts 1 day. Power is the weak link.">
+        <img src="assets/screen-home.webp" width="780" height="1688" alt="App screen: fix power first, 3 of 5 neighbours verified, next drill in 12 days.">
+        <img src="assets/screen-neighbours.webp" width="780" height="1688" alt="App screen: neighbours on your floor, three verified face to face.">
+        <img src="assets/screen-library.webp" width="780" height="1688" alt="App screen: offline library with first aid and eight playbooks.">
+        <img src="assets/screen-dayx.webp" width="780" height="1688" alt="App screen in Day X mode: black screen, first moves for a blackout, one step at a time.">
+      </div>
+    </div>
+  </section>
+
+  <section class="band center" id="number" aria-labelledby="h-number">
+    <div class="wrap">
+      <h2 id="h-number">Find your number.</h2>
+      <p class="lede">Count what is in your home right now. Your number is the one that runs out first.</p>
+      <div class="calc">
+        <div>
+          <div class="ctl">
+            <label for="in-people">People at home <output id="out-people" for="in-people">2</output></label>
+            <input type="range" id="in-people" min="1" max="8" step="1" value="2">
+          </div>
+          <div class="ctl">
+            <label for="in-bottles">Bottles of water, 1.5 L <output id="out-bottles" for="in-bottles">4</output></label>
+            <input type="range" id="in-bottles" min="0" max="40" step="1" value="4">
+            <p class="small" id="l-water">Lasts 1 day</p>
+          </div>
+          <div class="ctl">
+            <label for="in-tins">Tins and jars of food <output id="out-tins" for="in-tins">8</output></label>
+            <input type="range" id="in-tins" min="0" max="40" step="1" value="8">
+          </div>
+          <div class="ctl">
+            <label for="in-packs">Packs of pasta or rice, 500 g <output id="out-packs" for="in-packs">3</output></label>
+            <input type="range" id="in-packs" min="0" max="20" step="1" value="3">
+            <p class="small" id="l-food">Food lasts 2 days</p>
+          </div>
+          <div class="ctl">
+            <label for="in-banks">Charged power banks <output id="out-banks" for="in-banks">1</output></label>
+            <input type="range" id="in-banks" min="0" max="6" step="1" value="1">
+            <p class="small" id="l-power">Phones last 1 day</p>
+          </div>
+        </div>
+        <div class="result" id="result">
+          <div aria-live="polite">
+            <p class="small">On your own, your home lasts</p>
+            <p class="big under" id="r-days">1 day</p>
+            <span class="chip" id="r-chip">Power is the weak link</span>
+          </div>
+          <div class="rows">
+            <div class="res" id="b-water"><span>Water</span><i style="--w:7.1%"></i><b>1 d</b></div>
+            <div class="res" id="b-food"><span>Food</span><i style="--w:14.3%"></i><b>2 d</b></div>
+            <div class="res weak" id="b-power"><span>Power</span><i style="--w:7.1%"></i><b>1 d</b></div>
+          </div>
+          <form class="ask" id="form" novalidate>
+            <h3><label for="email">Get your three next steps</label></h3>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            <p class="err" id="err" hidden>Enter an email address, like you@example.com.</p>
+            <button class="btn full" id="send" type="submit">Get my plan</button>
+            <p class="small">Free. Your plan shows here straight away, with the 34-part pack list. We email you when the app is ready.</p>
+          </form>
+          <div class="ask" id="done" hidden>
+            <div class="tint">
+              <h3 id="d-title">Your plan</h3>
+              <p id="d-text">You last 1 day on your own. Do these in order.</p>
+            </div>
+            <ol class="plan" id="d-steps"><li></li><li></li><li></li></ol>
+            <button class="btn full" id="save-plan" type="button">Save my plan</button>
+            <button class="btn full quiet" id="save" type="button">Save the pack list (PDF)</button>
+            <p class="small" id="d-alt-plan" hidden>Your plan stays on this page. Take a screenshot to keep it.</p>
+            <p class="small" id="d-alt" hidden>If nothing was saved, <a href="assets/day-x-pack-list.pdf" target="_blank" rel="noopener">open the pack list here</a>.</p>
+            <p class="small" id="d-note"></p>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:24px">A rough count. It uses 3 litres of water and 2,000 kcal per person per day, and about two phone charges from a 10,000 mAh power bank.</p>
+    </div>
+  </section>
+
+  <section class="band center" id="app" aria-labelledby="h-app">
+    <div class="wrap">
+      <h2 id="h-app">One number. One next step.</h2>
+      <p class="lede">The app keeps the count for you and names what to do next.</p>
+      <div class="points">
+        <div><h3>Know your number</h3><p>Water, food, power, medicine and cash on one 14-day scale. You count bottles and tins, and the app does the sum.</p></div>
+        <div><h3>Fix one thing at a time</h3><p>The app names your weak link and the next step. A drill takes 10 minutes.</p></div>
+        <div><h3>Works with zero signal</h3><p>First aid, eight playbooks, a torch, a whistle and a compass, all stored on the phone. Day X mode turns the screen black to save power.</p></div>
+        <div><h3>Know your neighbours</h3><p>Verify people face to face now, so you know who to trust later.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band center" id="shop" aria-labelledby="h-shop">
+    <div class="wrap">
+      <p class="kicker">Shop</p>
+      <h2 id="h-shop">Eight packs, ready to carry.</h2>
+      <p class="lede">Buy a pack ready packed. Or download the list and buy the parts yourself.</p>
+      <div class="shop" id="packs"></div>
+      <form class="ask order" id="order" hidden novalidate>
+        <h3 id="o-title">Reserve this pack</h3>
+        <p class="small">No payment now. We email you when it is ready to ship, and you decide then.</p>
+        <div class="row" id="o-row">
+          <input type="email" id="o-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email" required>
+          <button class="btn" id="o-send" type="submit">Reserve</button>
+        </div>
+        <p class="err" id="o-err" hidden>Enter an email address, like you@example.com.</p>
+        <p id="o-note" hidden></p>
+      </form>
+      <div class="diy">
+        <div>
+          <h3>Buy the parts yourself</h3>
+          <p>The pack list: 34 parts, what to look for, the ones we chose and what they cost. Free PDF.</p>
+        </div>
+        <button class="btn quiet" id="list" type="button">Download the list</button>
+      </div>
+      <p class="small" id="list-alt" hidden style="margin-top:12px">If nothing was saved, <a href="assets/day-x-pack-list.pdf" target="_blank" rel="noopener">open the pack list here</a>.</p>
+      <p class="small" style="margin-top:16px">Prices in USD. Shipping is extra. No payment is taken on this page.</p>
+    </div>
+  </section>
+
+  <section class="band center" aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Questions</h2>
+      <div class="folds">
+        <details><summary>Is the app out yet?</summary><p>No. It is in development for iPhone. The screens above are from the working prototype. Leave your email and we will tell you when it is ready.</p></details>
+        <details><summary>What does it cost?</summary><p>Your plan and the pack list are free. The price of the app is not set yet.</p></details>
+        <details><summary>How is my number worked out?</summary><p>It is the shortest of three counts. Water at 3 litres per person per day. Food at 2,000 kcal per person per day, with a tin at about 400 kcal and a 500 g pack of pasta or rice at about 1,750. Power at one phone charge per person per day, with about two charges from a 10,000 mAh power bank. It is a rough count to start from.</p></details>
+        <details><summary>Do I need the kit to use the app?</summary><p>No. The app counts what you already have at home. The pack list is there to fill the gaps it finds.</p></details>
+        <details><summary>What happens to my email?</summary><p>We use it to send you the launch note for the app. Your number and weak link are saved with it, so the note can start from where you are.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band center" aria-labelledby="h-end">
+    <div class="wrap">
+      <h2 id="h-end">Count the days. Then add one.</h2>
+      <div class="actions">
+        <a class="btn" href="#number">Find my number</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Day X</b>
+    <span>Concept preview. The app is in development and its screens are from the prototype. No payment is taken on this page.</span>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---- the count: same worths as the app (3 L and 2,000 kcal per person per day, 2 charges per power bank) ---- */
+function calc(p) {
+  const cap = x => Math.min(14, Math.floor(x));
+  const d = {
+    power: cap(p.banks * 2 / p.people),
+    water: cap(p.bottles * 1.5 / (3 * p.people)),
+    food: cap((p.tins * 400 + p.packs * 1750) / (2000 * p.people))
+  };
+  const order = Object.keys(d).sort((a, b) => d[a] - d[b]);   // stable sort: ties keep power, water, food
+  return Object.assign(d, {order, weak: order[0], days: d[order[0]]});
+}
+console.assert(calc({people: 2, bottles: 4, tins: 8, packs: 3, banks: 1}).weak === 'power' && calc({people: 2, bottles: 4, tins: 8, packs: 3, banks: 1}).days === 1);
+console.assert(calc({people: 4, bottles: 8, tins: 20, packs: 8, banks: 6}).weak === 'water' && calc({people: 4, bottles: 8, tins: 20, packs: 8, banks: 6}).food === 2);
+
+const NAME = {power: 'Power', water: 'Water', food: 'Food'};
+const daysText = d => d + (d === 1 ? ' day' : ' days');
+// What adds one more day of each resource for this household.
+function fix(k, p) {
+  if (k === 'power') { const n = Math.ceil(p.people / 2); return 'Charge ' + n + ' more power bank' + (n > 1 ? 's' : '') + '. That adds one day of phone power.'; }
+  if (k === 'water') return 'Store ' + 2 * p.people + ' more 1.5 L bottles of water. That adds one day.';
+  return 'Add ' + 5 * p.people + ' tins, or ' + Math.ceil(2000 * p.people / 1750) + ' packs of pasta or rice. That adds one day.';
+}
+let now = {days: 1, weak: 'power', people: 2, steps: []};
+
+function render() {
+  const p = {};
+  for (const k of ['people', 'bottles', 'tins', 'packs', 'banks']) { p[k] = +$('in-' + k).value; $('out-' + k).textContent = p[k]; }
+  const r = calc(p);
+  const past = r.days >= 14;
+  $('r-days').textContent = past ? '14+ days' : daysText(r.days);
+  $('r-days').classList.toggle('under', r.days < 7);
+  $('r-chip').textContent = past ? 'Two weeks or more' : NAME[r.weak] + ' is the weak link';
+  for (const k of ['water', 'food', 'power']) {
+    const row = $('b-' + k), t = r[k] >= 14 ? '14 days or more' : daysText(r[k]);
+    row.classList.toggle('weak', k === r.weak && !past);
+    row.querySelector('i').style.setProperty('--w', r[k] / 14 * 100 + '%');
+    row.querySelector('b').textContent = r[k] >= 14 ? '14+ d' : r[k] + ' d';
+    $('l-' + k).textContent = (k === 'power' ? 'Phones last ' : k === 'food' ? 'Food lasts ' : 'Lasts ') + t;
+  }
+  const steps = r.order.map(k => NAME[k] + ': ' + fix(k, p));
+  now = {days: r.days, weak: r.weak, people: p.people, steps};
+  $('d-text').textContent = 'You last ' + daysText(r.days) + ' on your own. Do these in order.';
+  [...$('d-steps').children].forEach((li, i) => li.textContent = steps[i]);
+}
+for (const k of ['people', 'bottles', 'tins', 'packs', 'banks']) $('in-' + k).addEventListener('input', render);
+render();
+
+/* ---- sign-up: saved for the owner only, then the plan and the list ---- */
+const use = name => (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null)).catch(() => null);
+const soon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+const caps = {db: use('db'), user: use('user'), downloads: use('downloads')};
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Writes one document under the viewer's own id, built from what is already there. False when this view cannot save.
+async function saveOwn(coll, build) {
+  if (!window.claude) {   // public site: no artifact database, so the shared SDK's event store keeps it
+    if (!window.booga) return false;
+    window.booga.track(coll, build({}));   // shortcut: fire-and-forget, a failed send is not shown; use a real endpoint once orders matter
+    return true;
+  }
+  try {
+    const [db, user] = await Promise.all([soon(caps.db, 4000), soon(caps.user, 4000)]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) return false;
+    const ref = db.doc(coll + '/' + uid);
+    await ref.set(build((await ref.get()).data() || {}));
+    return true;
+  } catch (err) { return false; }   // the caller tells the visitor it was not saved
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim();
+  const ok = EMAIL.test(email);
+  $('err').hidden = ok;
+  if (!ok) { $('email').focus(); return; }
+  $('send').disabled = true; $('send').textContent = 'Saving';
+  const saved = await saveOwn('signups', () => ({email, days: now.days, weak: now.weak, people: now.people, at: new Date().toISOString()}));
+  $('form').hidden = true; $('done').hidden = false;
+  $('d-note').textContent = saved
+    ? 'You are on the list. We will email you when the app is ready.'
+    : 'This preview could not save your email, so you are not on the list yet. The plan and the list are yours anyway.';
+});
+
+// Offers a file through the viewer; shows the fallback line when saving is not possible here.
+async function offer(filename, getData, fallback) {
+  if (!window.claude) {   // public site: an ordinary browser download
+    const d = await getData(), a = document.createElement('a');
+    a.href = URL.createObjectURL(d instanceof Blob ? d : new Blob([d])); a.download = filename; a.click();
+    return;
+  }
+  const downloads = await soon(caps.downloads, 4000);
+  if (!downloads) { fallback.hidden = false; return; }
+  try { await downloads.save({filename, data: await getData()}); }
+  catch (err) { if (!err || err.code !== 'declined') fallback.hidden = false; }
+}
+$('save-plan').addEventListener('click', () => offer('day-x-plan.txt', () =>
+  ['Day X plan', '', $('d-text').textContent, '', ...now.steps.map((s, i) => (i + 1) + '. ' + s), '',
+   'A rough count: 3 litres of water and 2,000 kcal per person per day, about two phone charges per 10,000 mAh power bank.'].join('\n'),
+  $('d-alt-plan')));
+const pdf = async () => (await fetch('assets/day-x-pack-list.pdf')).blob();
+$('save').addEventListener('click', () => offer('day-x-pack-list.pdf', pdf, $('d-alt')));
+$('list').addEventListener('click', () => offer('day-x-pack-list.pdf', pdf, $('list-alt')));
+
+/* ---- shop: id (also the image name), category, name, one line, price in USD ---- */
+const PACKS = [
+  ['electronics', 'Power and radio', 'Electronics Box', 'Keep a light on, hear local radio and open your field guide offline.', 329],
+  ['utility', 'Pocket tools', 'Utility Pocket', 'Six battery-free tools in a palm-sized organizer.', 29],
+  ['water', 'Water', 'Water Pack', 'Carry your drinking water and keep collection equipment separate.', 49],
+  ['aid', 'First aid', 'First Aid Pack', 'A fold-open organizer that makes dressings easy to spot.', 39],
+  ['food', 'Food', 'Food Pack', 'Tear-open portions for a meal when the stove is out.', 25],
+  ['shelter', 'Shelter', 'Shelter Pack', 'A compact warm-weather sleep setup with overhead cover.', 89],
+  ['hygiene', 'Hygiene', 'Hygiene Pack', 'A hanging wash kit for a night away from home.', 25],
+  ['pet', 'Pet care', 'Pet Pack', 'Clip everyday pet supplies to your own carrier.', 29]
+];
+$('packs').innerHTML = PACKS.map(([id, cat, name, line, price], i) =>
+  '<article class="pack"><img src="assets/' + id + '.webp" alt="' + name + '" loading="lazy">' +
+  '<div><p class="cat">' + cat + (i ? '' : ' <span class="chip">Start here</span>') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
+  '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Buy</button></div></article>').join('');
+
+let buying = null;   // the pack whose reserve step is open
+$('packs').addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]');
+  if (!b || b.disabled) return;
+  buying = PACKS.find(p => p[0] === b.dataset.buy);
+  $('o-title').textContent = 'Reserve the ' + buying[2];
+  $('o-send').textContent = 'Reserve for $' + buying[4]; $('o-send').disabled = false;
+  $('o-row').hidden = false; $('o-note').hidden = true; $('o-err').hidden = true;
+  if (!$('o-email').value) $('o-email').value = $('email').value.trim();
+  b.closest('.pack').after($('order'));          // opens right under the pack that was picked
+  $('order').hidden = false; $('o-email').focus();
+});
+$('order').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('o-email').value.trim();
+  const ok = EMAIL.test(email);
+  $('o-err').hidden = ok;
+  if (!ok) { $('o-email').focus(); return; }
+  $('o-send').disabled = true; $('o-send').textContent = 'Saving';
+  const pack = buying;
+  const saved = await saveOwn('orders', prev => ({email, packs: Object.assign({}, prev.packs, {[pack[0]]: pack[4]}), at: new Date().toISOString()}));
+  $('o-row').hidden = true; $('o-note').hidden = false;
+  $('o-note').textContent = saved
+    ? pack[2] + ' reserved. Nothing was charged. We will email you when it is ready to ship.'
+    : 'This preview could not save your reservation, so nothing is reserved yet.';
+  if (saved) { const b = document.querySelector('[data-buy="' + pack[0] + '"]'); b.textContent = 'Reserved'; b.disabled = true; }
+});
+</script>
+</body></html>
