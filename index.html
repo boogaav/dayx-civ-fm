@@ -356,13 +356,24 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href="#number"], a[href="#shop"]');
   if (!a) return;
   const sec = a.closest('section');
-  ev('cta_click', {to: a.hash.slice(1), where: sec ? sec.getAttribute('aria-labelledby').slice(2) : 'nav'});
+  ev('cta_click', {to: a.hash.slice(1), where: sec ? part(sec) : 'nav'});
 });
 $('number').addEventListener('input', () => ev('calc_start'), {once: true});
+const part = sec => sec.getAttribute('aria-labelledby').slice(2);   // hero, number, app, shop, faq, end
 const seen = new IntersectionObserver(es => es.forEach(x => {
-  if (x.isIntersecting) { ev('seen_' + x.target.id); seen.unobserve(x.target); }
+  if (x.isIntersecting) { ev('seen_' + part(x.target)); seen.unobserve(x.target); }
 }), {threshold: 0.2});
-[$('number'), $('shop')].forEach(el => seen.observe(el));
+document.querySelectorAll('main section').forEach(el => seen.observe(el));
+document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) ev('faq_open', {q: d.querySelector('summary').textContent});
+}));
+for (const id of ['email', 'o-email']) $(id).addEventListener('input', () => ev('email_start', {form: id === 'email' ? 'plan' : 'reserve'}), {once: true});
+// On document, so it runs before the SDK's own window listener sends the queue.
+const t0 = Date.now(); let deep = 0;
+addEventListener('scroll', () => { deep = Math.max(deep, Math.round(100 * (scrollY + innerHeight) / document.documentElement.scrollHeight)); }, {passive: true});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') ev('leave', {seconds: Math.round((Date.now() - t0) / 1000), scrolled: deep + '%'});
+});
 
 /* ---- sign-up: saved for the owner only, then the plan and the list ---- */
 const use = name => (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null)).catch(() => null);
