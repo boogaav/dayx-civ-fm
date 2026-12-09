@@ -252,11 +252,11 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
     <div class="wrap">
       <p class="kicker">Shop</p>
       <h2 id="h-shop">The whole pack, or one at a time.</h2>
-      <p class="lede">Buy a pack ready packed. Or download the list and buy the parts yourself.</p>
+      <p class="lede">Reserve a pack for free. We tell you when it is ready to ship. Or download the list and buy the parts yourself.</p>
       <div class="shop" id="packs"></div>
       <form class="ask order" id="order" hidden novalidate>
         <h3 id="o-title">Reserve this pack</h3>
-        <p class="small">No payment now. We email you when it is ready to ship, and you decide then.</p>
+        <p class="small">Reserving is free. We email you when it is ready to ship, and you decide then.</p>
         <div class="row" id="o-row">
           <input type="email" id="o-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email" required>
           <button class="btn" id="o-send" type="submit">Reserve</button>
@@ -272,7 +272,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
         <button class="btn quiet" id="list" type="button">Download the list</button>
       </div>
       <p class="small" id="list-alt" hidden style="margin-top:12px">If nothing was saved, <a href="assets/day-x-pack-list.pdf" target="_blank" rel="noopener">open the pack list here</a>.</p>
-      <p class="small" style="margin-top:16px">Prices in USD. Shipping is extra. No payment is taken on this page.</p>
+      <p class="small" style="margin-top:16px">Reserving is free. Prices in USD. Shipping is extra. No payment is taken on this page.</p>
     </div>
   </section>
 
@@ -455,7 +455,7 @@ const SUM = PACKS.reduce((n, p) => n + p[4], 0);
 $('packs').innerHTML = [ALL].concat(PACKS).map(([id, cat, name, line, price], i) =>
   '<article class="pack' + (id === 'all' ? ' all' : '') + '"><img src="assets/' + (SHOT[id] || id) + '.webp" alt="' + name + '" loading="lazy">' +
   '<div><p class="cat">' + cat + (id === 'all' ? ' <span class="chip">Save $' + (SUM - price) + '</span>' : i === 1 ? ' <span class="chip">Start here</span>' : '') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
-  '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Buy</button></div></article>').join('');
+  '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Reserve</button></div></article>').join('');
 
 let buying = null;   // the pack whose reserve step is open
 $('packs').addEventListener('click', e => {
@@ -464,7 +464,7 @@ $('packs').addEventListener('click', e => {
   buying = [ALL].concat(PACKS).find(p => p[0] === b.dataset.buy);
   ev('buy_click', {pack: buying[0], price: buying[4]});
   $('o-title').textContent = 'Reserve the ' + buying[2];
-  $('o-send').textContent = 'Reserve for $' + buying[4]; $('o-send').disabled = false;
+  $('o-send').textContent = 'Reserve for free'; $('o-send').disabled = false;
   $('o-row').hidden = false; $('o-note').hidden = true; $('o-err').hidden = true;
   if (!$('o-email').value) $('o-email').value = $('email').value.trim();
   b.closest('.pack').after($('order'));          // opens right under the pack that was picked
@@ -481,7 +481,7 @@ $('order').addEventListener('submit', async e => {
   const saved = await saveOwn('orders', prev => ({email, packs: Object.assign({}, prev.packs, {[pack[0]]: pack[4]}), at: new Date().toISOString()}));
   $('o-row').hidden = true; $('o-note').hidden = false;
   $('o-note').textContent = saved
-    ? pack[2] + ' reserved. Nothing was charged. We will email you when it is ready to ship.'
+    ? pack[2] + ' reserved for free. We will email you when it is ready to ship.'
     : 'This preview could not save your reservation, so nothing is reserved yet.';
   if (saved) { const b = document.querySelector('[data-buy="' + pack[0] + '"]'); b.textContent = 'Reserved'; b.disabled = true; }
 });
