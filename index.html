@@ -350,6 +350,20 @@ function render() {
 for (const k of ['people', 'bottles', 'tins', 'packs', 'banks']) $('in-' + k).addEventListener('input', render);
 render();
 
+/* ---- funnel events: public site only (the shared SDK is absent in the artifact) ---- */
+const ev = (name, props) => { if (window.booga) window.booga.track(name, props); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#number"], a[href="#shop"]');
+  if (!a) return;
+  const sec = a.closest('section');
+  ev('cta_click', {to: a.hash.slice(1), where: sec ? sec.getAttribute('aria-labelledby').slice(2) : 'nav'});
+});
+$('number').addEventListener('input', () => ev('calc_start'), {once: true});
+const seen = new IntersectionObserver(es => es.forEach(x => {
+  if (x.isIntersecting) { ev('seen_' + x.target.id); seen.unobserve(x.target); }
+}), {threshold: 0.2});
+[$('number'), $('shop')].forEach(el => seen.observe(el));
+
 /* ---- sign-up: saved for the owner only, then the plan and the list ---- */
 const use = name => (window.claude && window.claude.use ? window.claude.use(name) : Promise.resolve(null)).catch(() => null);
 const soon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
@@ -398,13 +412,13 @@ async function offer(filename, getData, fallback) {
   try { await downloads.save({filename, data: await getData()}); }
   catch (err) { if (!err || err.code !== 'declined') fallback.hidden = false; }
 }
-$('save-plan').addEventListener('click', () => offer('day-x-plan.txt', () =>
+$('save-plan').addEventListener('click', () => { ev('plan_save'); offer('day-x-plan.txt', () =>
   ['Day X plan', '', $('d-text').textContent, '', ...now.steps.map((s, i) => (i + 1) + '. ' + s), '',
    'A rough count: 3 litres of water and 2,000 kcal per person per day, about two phone charges per 10,000 mAh power bank.'].join('\n'),
-  $('d-alt-plan')));
+  $('d-alt-plan')); });
 const pdf = async () => (await fetch('assets/day-x-pack-list.pdf')).blob();
-$('save').addEventListener('click', () => offer('day-x-pack-list.pdf', pdf, $('d-alt')));
-$('list').addEventListener('click', () => offer('day-x-pack-list.pdf', pdf, $('list-alt')));
+$('save').addEventListener('click', () => { ev('list_download', {where: 'plan'}); offer('day-x-pack-list.pdf', pdf, $('d-alt')); });
+$('list').addEventListener('click', () => { ev('list_download', {where: 'shop'}); offer('day-x-pack-list.pdf', pdf, $('list-alt')); });
 
 /* ---- shop: id (also the image name), category, name, one line, price in USD ---- */
 const PACKS = [
@@ -427,6 +441,7 @@ $('packs').addEventListener('click', e => {
   const b = e.target.closest('[data-buy]');
   if (!b || b.disabled) return;
   buying = PACKS.find(p => p[0] === b.dataset.buy);
+  ev('buy_click', {pack: buying[0], price: buying[4]});
   $('o-title').textContent = 'Reserve the ' + buying[2];
   $('o-send').textContent = 'Reserve for $' + buying[4]; $('o-send').disabled = false;
   $('o-row').hidden = false; $('o-note').hidden = true; $('o-err').hidden = true;
