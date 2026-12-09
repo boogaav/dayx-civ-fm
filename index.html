@@ -442,8 +442,9 @@ const PACKS = [
   ['hygiene', 'Hygiene', 'Hygiene Pack', 'A hanging wash kit for a night away from home.', 25],
   ['pet', 'Pet care', 'Pet Pack', 'Clip everyday pet supplies to your own carrier.', 29]
 ];
+const SHOT = {electronics: 'opened', shelter: 'camp', food: 'menu'};   // packs shown unpacked from another render
 $('packs').innerHTML = PACKS.map(([id, cat, name, line, price], i) =>
-  '<article class="pack"><img src="assets/' + id + '.webp" alt="' + name + '" loading="lazy">' +
+  '<article class="pack"><img src="assets/' + (SHOT[id] || id) + '.webp" alt="' + name + '" loading="lazy">' +
   '<div><p class="cat">' + cat + (i ? '' : ' <span class="chip">Start here</span>') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
   '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Buy</button></div></article>').join('');
 
