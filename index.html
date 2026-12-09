@@ -99,6 +99,12 @@ h3{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.01em}
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);text-align:left}
 .pack{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:12px;border-radius:var(--r-card);background:var(--surface)}
 .pack img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-control);background:var(--field)}
+.pack.all{grid-column:1/-1;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:1fr auto;column-gap:24px;padding-right:24px}
+.pack.all img{grid-row:1/3;aspect-ratio:16/9}
+.pack.all>div:first-of-type{align-self:end}
+.pack.all .buy{align-self:start}
+.pack.all h3{font-size:24px;line-height:32px}
+@media (max-width:700px){.pack.all{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding-right:12px}.pack.all img{grid-row:auto}}
 .pack h3{font-size:17px;line-height:24px}
 .pack p{margin-top:2px;font-size:15px;line-height:20px;color:var(--ink-2)}
 .pack .cat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 2px;font-size:13px;line-height:18px;font-weight:500}
@@ -245,7 +251,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
   <section class="band center" id="shop" aria-labelledby="h-shop">
     <div class="wrap">
       <p class="kicker">Shop</p>
-      <h2 id="h-shop">Eight packs, ready to carry.</h2>
+      <h2 id="h-shop">The whole pack, or one at a time.</h2>
       <p class="lede">Buy a pack ready packed. Or download the list and buy the parts yourself.</p>
       <div class="shop" id="packs"></div>
       <form class="ask order" id="order" hidden novalidate>
@@ -442,17 +448,20 @@ const PACKS = [
   ['hygiene', 'Hygiene', 'Hygiene Pack', 'A hanging wash kit for a night away from home.', 25],
   ['pet', 'Pet care', 'Pet Pack', 'Clip everyday pet supplies to your own carrier.', 29]
 ];
-const SHOT = {electronics: 'opened', shelter: 'camp', food: 'menu'};   // packs shown unpacked from another render
-$('packs').innerHTML = PACKS.map(([id, cat, name, line, price], i) =>
-  '<article class="pack"><img src="assets/' + (SHOT[id] || id) + '.webp" alt="' + name + '" loading="lazy">' +
-  '<div><p class="cat">' + cat + (i ? '' : ' <span class="chip">Start here</span>') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
+const SHOT = {electronics: 'opened', shelter: 'camp', food: 'menu', all: 'together'};   // packs shown unpacked from another render
+// The bundle: every pack at once, priced under the sum of the eight.
+const ALL = ['all', 'Everything', 'Whole Pack', 'All eight packs together: the box, the rucksack and what goes inside, ready to carry.', 549];
+const SUM = PACKS.reduce((n, p) => n + p[4], 0);
+$('packs').innerHTML = [ALL].concat(PACKS).map(([id, cat, name, line, price], i) =>
+  '<article class="pack' + (id === 'all' ? ' all' : '') + '"><img src="assets/' + (SHOT[id] || id) + '.webp" alt="' + name + '" loading="lazy">' +
+  '<div><p class="cat">' + cat + (id === 'all' ? ' <span class="chip">Save $' + (SUM - price) + '</span>' : i === 1 ? ' <span class="chip">Start here</span>' : '') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
   '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Buy</button></div></article>').join('');
 
 let buying = null;   // the pack whose reserve step is open
 $('packs').addEventListener('click', e => {
   const b = e.target.closest('[data-buy]');
   if (!b || b.disabled) return;
-  buying = PACKS.find(p => p[0] === b.dataset.buy);
+  buying = [ALL].concat(PACKS).find(p => p[0] === b.dataset.buy);
   ev('buy_click', {pack: buying[0], price: buying[4]});
   $('o-title').textContent = 'Reserve the ' + buying[2];
   $('o-send').textContent = 'Reserve for $' + buying[4]; $('o-send').disabled = false;
