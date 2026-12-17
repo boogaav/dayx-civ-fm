@@ -485,7 +485,7 @@ $('order').addEventListener('submit', async e => {
   if (!ok) { $('o-email').focus(); return; }
   $('o-send').disabled = true; $('o-send').textContent = 'Saving';
   const pack = buying;
-  const saved = await saveOwn('orders', prev => ({email, packs: Object.assign({}, prev.packs, {[pack[0]]: pack[4]}), at: new Date().toISOString()}));
+  const saved = await saveOwn('orders', prev => ({email, pack: pack[0], packs: Object.assign({}, prev.packs, {[pack[0]]: pack[4]}), at: new Date().toISOString()}));
   $('o-row').hidden = saved; $('o-note').hidden = false;
   $('o-note').textContent = saved
     ? pack[2] + ' reserved for free. We will email you when it is ready to ship.'
