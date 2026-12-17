@@ -1,0 +1,32 @@
+# Day X
+
+> Emergency kits for home: power, water, first aid, food and more. Count how many days your home can last, get a free plan, and reserve a pack for free. Packs are open for free reservation and do not ship yet.
+
+## Packs
+
+- [Emergency kit for home](https://dayx.civ.fm/emergency-kit-for-home.html): A ready-packed emergency kit for home: power, light, radio, water gear, first aid, food, shelter and hygiene. See how it compares with the Ready.gov list.
+- [Power outage kit for home](https://dayx.civ.fm/power-outage-kit.html): A power outage kit in one hard case: power bank, folding solar panel, AM/FM radio, headlamp, lantern, batteries and cables. See the full contents.
+- [Pocket survival kit](https://dayx.civ.fm/pocket-survival-kit.html): A pocket survival kit with six battery-free tools: whistle, compass, magnifier, tweezers, repair tape and reusable ties, in one slim pouch.
+- [Emergency water kit](https://dayx.civ.fm/emergency-water-kit.html): An emergency water kit with a 32 oz bottle and sling, a collapsible collection bag and an inline filter, plus how much water to store at home.
+- [Small first aid kit for a go bag](https://dayx.civ.fm/small-first-aid-kit.html): A small fold-open first aid kit for a go bag: gloves, sterile gauze, bandages, tape and blister cushions. See the contents and what to add.
+- [Emergency food kit](https://dayx.civ.fm/emergency-food-kit.html): A no-cook emergency food kit: oat bar, crackers, seed butter, roasted chickpeas, dried fruit and a ready-to-eat bean meal. See how much you need.
+- [Emergency shelter kit](https://dayx.civ.fm/emergency-shelter-kit.html): A compact emergency shelter kit for warm weather: tarp with lines and stakes, groundsheet, folding foam pad and a one-person mesh bivy.
+- [Emergency hygiene kit](https://dayx.civ.fm/emergency-hygiene-kit.html): An emergency hygiene kit in a hanging wash bag: soap sheets, quick-dry cloth, tissue, menstrual pads and sealable waste bags. Full list inside.
+- [Pet emergency kit](https://dayx.civ.fm/pet-emergency-kit.html): A clip-on pet emergency kit with a folding bowl, food pouches, waste bags and an ID tag, plus the Ready.gov checklist for cats and dogs.
+
+## Guides
+
+- [Emergency kit list](https://dayx.civ.fm/emergency-kit-list.html): The US government's emergency kit list in one table, with amounts for your household, what to add for babies, pets and medicines, and where to keep it.
+- [What to do in a power outage](https://dayx.civ.fm/what-to-do-in-a-power-outage.html): The first hour, the first day and when the power returns: food, light, heat, generators and phones, following Ready.gov. Plus what to set up before the next one.
+- [Go bag list for a family](https://dayx.civ.fm/go-bag-list-for-a-family.html): One bag per person, packed by age: adults, children, babies, older relatives and pets. What each carries, and how to get out of the door in five minutes.
+- [Bug out bag list: what to pack in a go bag](https://dayx.civ.fm/bug-out-bag-list.html): One bag per person, ready by the door, for leaving home in minutes. The list, what to add for children and pets, and what to leave out.
+- [Prepper checklist (printable)](https://dayx.civ.fm/prepper-checklist.html): A one-page emergency supply checklist to print or save as a PDF. Water, food, light, health, documents, a go bag and a family plan, with amounts.
+- [Emergency food supply list](https://dayx.civ.fm/emergency-food-supply-list.html): What food to store for an emergency, how much per person, a sample three-day menu with no cooking, and how to keep the supply fresh, following Ready.gov.
+- [Car emergency kit list](https://dayx.civ.fm/car-emergency-kit-list.html): Ready.gov's seven items for a car emergency kit, what to add for winter and for children, where to keep it and what to do if you are stranded.
+- [How to store water long term](https://dayx.civ.fm/how-to-store-water-long-term.html): How much water to store, which containers are safe, how to sanitize and fill them, where to keep them and when to replace the water, following the CDC.
+- [How to purify water in an emergency](https://dayx.civ.fm/how-to-purify-water-in-an-emergency.html): Boil it for one minute. If you cannot boil, use plain bleach: 8 drops per gallon. The CDC and EPA methods, what filters do, and what no method fixes.
+- [Family emergency plan](https://dayx.civ.fm/family-emergency-plan.html): A one-page family emergency plan to print and fill in: alerts, where to shelter, where to meet, who to call. Four steps, following Ready.gov.
+- [Prepping for beginners](https://dayx.civ.fm/prepping-for-beginners.html): Where to start, what to buy first and what to ignore. A four-week plan that gets a household from nothing to two weeks ready, on a normal budget.
+- [What to stockpile for an emergency](https://dayx.civ.fm/what-to-stockpile.html): The short list that matters, in order: water, food, medicines, light, hygiene, cash. With amounts for your household and how to store them.
+- [Prepping in an apartment](https://dayx.civ.fm/prepping-in-an-apartment.html): Prepping in a small apartment: where to store water, how to manage without a generator, what stops on upper floors, and what to do in a building fire.
+- [How to charge your phone without power](https://dayx.civ.fm/how-to-charge-your-phone-without-power.html): Six ways to charge a phone in a power outage, compared, plus the settings that make one charge last longest, following FCC and FEMA advice.

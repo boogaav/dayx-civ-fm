@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Count your days of water, food and power. Day X tells you what to fix first."><meta property="og:title" content="Day X"><meta property="og:description" content="Count your days of water, food and power. Day X tells you what to fix first."><meta property="og:image" content="https://dayx.civ.fm/assets/opened.webp"><script src="https://booga-sdk.boogaav.workers.dev/v1.js" data-app="dayx" defer></script><title>Day X</title>
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Emergency kits for home: power, water, first aid, food and more. Count how many days your home can last, get a free plan, and reserve a pack for free."><link rel="canonical" href="https://dayx.civ.fm/"><meta property="og:title" content="Day X: emergency kits for home"><meta property="og:description" content="Emergency kits for home: power, water, first aid, food and more. Count how many days your home can last, get a free plan, and reserve a pack for free."><meta property="og:url" content="https://dayx.civ.fm/"><meta property="og:image" content="https://dayx.civ.fm/assets/together.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Day X", "url": "https://dayx.civ.fm"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Day X", "url": "https://dayx.civ.fm"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the app out yet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is in development for iPhone. The screens above are from the working prototype. Leave your email and we will tell you when it is ready."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Your plan and the pack list are free. The price of the app is not set yet."}}, {"@type": "Question", "name": "How is my number worked out?", "acceptedAnswer": {"@type": "Answer", "text": "It is the shortest of three counts. Water at 1 gallon per person per day. Food at 2,000 kcal per person per day, with a can at about 400 kcal and a 1 lb bag of pasta or rice at about 1,600. Power at one phone charge per person per day, with about two charges from a 10,000 mAh power bank. It is a rough count to start from."}}, {"@type": "Question", "name": "When do the packs ship?", "acceptedAnswer": {"@type": "Answer", "text": "There is no date yet. Reserving is free and tells us which packs to make first. We email you the final contents, price and shipping cost, and you decide then."}}, {"@type": "Question", "name": "Do I need the kit to use the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The app counts what you already have at home. The pack list is there to fill the gaps it finds."}}, {"@type": "Question", "name": "What happens to my email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it to send you the launch note for the app. Your number and weak link are saved with it, so the note can start from where you are."}}]}</script><script src="https://booga-sdk.boogaav.workers.dev/v1.js" data-app="dayx" defer></script><title>Day X: emergency kits for home and an offline guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -106,6 +106,9 @@ h3{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.01em}
 .pack.all h3{font-size:24px;line-height:32px}
 @media (max-width:700px){.pack.all{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding-right:12px}.pack.all img{grid-row:auto}}
 .pack h3{font-size:17px;line-height:24px}
+.pack h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:28px}
+.links a{color:inherit;text-underline-offset:4px}
 .pack p{margin-top:2px;font-size:15px;line-height:20px;color:var(--ink-2)}
 .pack .cat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 2px;font-size:13px;line-height:18px;font-weight:500}
 .pack .buy{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -144,6 +147,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
     <a class="brand" href="#top">Day X</a>
     <div class="nav-links">
       <a class="more" href="#shop">Shop</a>
+      <a class="more" href="guides.html">Guides</a>
       <a class="btn sm" href="#number">Get my plan</a>
     </div>
   </div>
@@ -161,8 +165,8 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
       <p class="small">Takes 30 seconds. You do not need to sign up to see it.</p>
       <div class="screens" tabindex="0" role="group" aria-label="Screens from the Day X app">
         <img src="assets/screen-result.webp" width="780" height="1688" alt="App screen: on your own, your household lasts 1 day. Power is the weak link.">
-        <img src="assets/screen-home.webp" width="780" height="1688" alt="App screen: fix power first, 3 of 5 neighbours verified, next drill in 12 days.">
-        <img src="assets/screen-neighbours.webp" width="780" height="1688" alt="App screen: neighbours on your floor, three verified face to face.">
+        <img src="assets/screen-home.webp" width="780" height="1688" alt="App screen: fix power first, 3 of 5 neighbors verified, next drill in 12 days.">
+        <img src="assets/screen-neighbours.webp" width="780" height="1688" alt="App screen: neighbors on your floor, three verified face to face.">
         <img src="assets/screen-library.webp" width="780" height="1688" alt="App screen: offline library with first aid and eight playbooks.">
         <img src="assets/screen-dayx.webp" width="780" height="1688" alt="App screen in Day X mode: black screen, first moves for a blackout, one step at a time.">
       </div>
@@ -180,16 +184,16 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
             <input type="range" id="in-people" min="1" max="8" step="1" value="2">
           </div>
           <div class="ctl">
-            <label for="in-bottles">Bottles of water, 1.5 L <output id="out-bottles" for="in-bottles">4</output></label>
-            <input type="range" id="in-bottles" min="0" max="40" step="1" value="4">
-            <p class="small" id="l-water">Lasts 1 day</p>
+            <label for="in-bottles">Gallons of water stored <output id="out-bottles" for="in-bottles">2</output></label>
+            <input type="range" id="in-bottles" min="0" max="56" step="1" value="2">
+            <p class="small"><span id="l-water">Lasts 1 day</span>. A 24-pack of 16.9 oz bottles is about 3 gallons.</p>
           </div>
           <div class="ctl">
-            <label for="in-tins">Tins and jars of food <output id="out-tins" for="in-tins">8</output></label>
+            <label for="in-tins">Cans and jars of food <output id="out-tins" for="in-tins">8</output></label>
             <input type="range" id="in-tins" min="0" max="40" step="1" value="8">
           </div>
           <div class="ctl">
-            <label for="in-packs">Packs of pasta or rice, 500 g <output id="out-packs" for="in-packs">3</output></label>
+            <label for="in-packs">Bags of pasta or rice, 1 lb <output id="out-packs" for="in-packs">3</output></label>
             <input type="range" id="in-packs" min="0" max="20" step="1" value="3">
             <p class="small" id="l-food">Food lasts 2 days</p>
           </div>
@@ -215,7 +219,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
             <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
             <p class="err" id="err" hidden>Enter an email address, like you@example.com.</p>
             <button class="btn full" id="send" type="submit">Get my plan</button>
-            <p class="small">Free. Your plan shows here straight away, with the 34-part pack list. We email you when the app is ready.</p>
+            <p class="small">Free. Your plan shows here straight away, with the parts list. We email you when the app is ready.</p>
           </form>
           <div class="ask" id="done" hidden>
             <div class="tint">
@@ -231,7 +235,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
           </div>
         </div>
       </div>
-      <p class="small" style="margin-top:24px">A rough count. It uses 3 litres of water and 2,000 kcal per person per day, and about two phone charges from a 10,000 mAh power bank.</p>
+      <p class="small" style="margin-top:24px">A rough count. It uses 1 gallon of water and 2,000 kcal per person per day, and about two phone charges from a 10,000 mAh power bank.</p>
     </div>
   </section>
 
@@ -240,10 +244,10 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
       <h2 id="h-app">One number. One next step.</h2>
       <p class="lede">The app keeps the count for you and names what to do next.</p>
       <div class="points">
-        <div><h3>Know your number</h3><p>Water, food, power, medicine and cash on one 14-day scale. You count bottles and tins, and the app does the sum.</p></div>
+        <div><h3>Know your number</h3><p>Water, food, power, medicine and cash on one 14-day scale. You count jugs and cans, and the app does the sum.</p></div>
         <div><h3>Fix one thing at a time</h3><p>The app names your weak link and the next step. A drill takes 10 minutes.</p></div>
-        <div><h3>Works with zero signal</h3><p>First aid, eight playbooks, a torch, a whistle and a compass, all stored on the phone. Day X mode turns the screen black to save power.</p></div>
-        <div><h3>Know your neighbours</h3><p>Verify people face to face now, so you know who to trust later.</p></div>
+        <div><h3>Works with zero signal</h3><p>First aid, nine guides, a light and a whistle, all stored on the phone. Day X mode turns the screen black to save power.</p></div>
+        <div><h3>Know your neighbors</h3><p>In development: verify people face to face, so you know who to trust later.</p></div>
       </div>
     </div>
   </section>
@@ -267,7 +271,7 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
       <div class="diy">
         <div>
           <h3>Buy the parts yourself</h3>
-          <p>The pack list: 34 parts, what to look for, the ones we chose and what they cost. Free PDF.</p>
+          <p>The pack list: 51 parts in 7 packs, with US prices and links. Free PDF.</p>
         </div>
         <button class="btn quiet" id="list" type="button">Download the list</button>
       </div>
@@ -276,13 +280,15 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
     </div>
   </section>
 
+  <section class="band center" id="guides" aria-labelledby="h-guides"><div class="wrap"><h2 id="h-guides">Free guides.</h2><p class="lede">Lists and steps you can print.</p><p class="links"><a href="emergency-kit-list.html">Emergency kit list</a><a href="what-to-do-in-a-power-outage.html">What to do in a power outage</a><a href="go-bag-list-for-a-family.html">Go bag list for a family</a><a href="bug-out-bag-list.html">Bug out bag list: what to pack in a go bag</a><a href="prepper-checklist.html">Prepper checklist (printable)</a><a href="emergency-food-supply-list.html">Emergency food supply list</a><a href="car-emergency-kit-list.html">Car emergency kit list</a><a href="how-to-store-water-long-term.html">How to store water long term</a><a href="guides.html">All guides</a></p><p class="links small"><a href="emergency-kit-for-home.html">Emergency kit for home</a><a href="power-outage-kit.html">Power outage kit for home</a><a href="pocket-survival-kit.html">Pocket survival kit</a><a href="emergency-water-kit.html">Emergency water kit</a><a href="small-first-aid-kit.html">Small first aid kit for a go bag</a><a href="emergency-food-kit.html">Emergency food kit</a><a href="emergency-shelter-kit.html">Emergency shelter kit</a><a href="emergency-hygiene-kit.html">Emergency hygiene kit</a><a href="pet-emergency-kit.html">Pet emergency kit</a></p></div></section>
   <section class="band center" aria-labelledby="h-faq">
     <div class="wrap">
       <h2 id="h-faq">Questions</h2>
       <div class="folds">
         <details><summary>Is the app out yet?</summary><p>No. It is in development for iPhone. The screens above are from the working prototype. Leave your email and we will tell you when it is ready.</p></details>
         <details><summary>What does it cost?</summary><p>Your plan and the pack list are free. The price of the app is not set yet.</p></details>
-        <details><summary>How is my number worked out?</summary><p>It is the shortest of three counts. Water at 3 litres per person per day. Food at 2,000 kcal per person per day, with a tin at about 400 kcal and a 500 g pack of pasta or rice at about 1,750. Power at one phone charge per person per day, with about two charges from a 10,000 mAh power bank. It is a rough count to start from.</p></details>
+        <details><summary>How is my number worked out?</summary><p>It is the shortest of three counts. Water at 1 gallon per person per day. Food at 2,000 kcal per person per day, with a can at about 400 kcal and a 1 lb bag of pasta or rice at about 1,600. Power at one phone charge per person per day, with about two charges from a 10,000 mAh power bank. It is a rough count to start from.</p></details>
+        <details><summary>When do the packs ship?</summary><p>There is no date yet. Reserving is free and tells us which packs to make first. We email you the final contents, price and shipping cost, and you decide then.</p></details>
         <details><summary>Do I need the kit to use the app?</summary><p>No. The app counts what you already have at home. The pack list is there to fill the gaps it finds.</p></details>
         <details><summary>What happens to my email?</summary><p>We use it to send you the launch note for the app. Your number and weak link are saved with it, so the note can start from where you are.</p></details>
       </div>
@@ -302,25 +308,25 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:-0.04em;font-size:15px}
 <footer>
   <div class="wrap">
     <b>Day X</b>
-    <span>Concept preview. The app is in development and its screens are from the prototype. No payment is taken on this page.</span>
+    <span>Packs are open for free reservation and do not ship yet. Pack pictures are renders. App screens are from the prototype. No payment is taken on this site.</span>
   </div>
 </footer>
 
 <script>
 const $ = id => document.getElementById(id);
 
-/* ---- the count: same worths as the app (3 L and 2,000 kcal per person per day, 2 charges per power bank) ---- */
+/* ---- the count: US units: 1 gallon (Ready.gov) and 2,000 kcal per person per day, 2 charges per power bank ---- */
 function calc(p) {
   const cap = x => Math.min(14, Math.floor(x));
   const d = {
     power: cap(p.banks * 2 / p.people),
-    water: cap(p.bottles * 1.5 / (3 * p.people)),
-    food: cap((p.tins * 400 + p.packs * 1750) / (2000 * p.people))
+    water: cap(p.bottles / p.people),
+    food: cap((p.tins * 400 + p.packs * 1600) / (2000 * p.people))
   };
   const order = Object.keys(d).sort((a, b) => d[a] - d[b]);   // stable sort: ties keep power, water, food
   return Object.assign(d, {order, weak: order[0], days: d[order[0]]});
 }
-console.assert(calc({people: 2, bottles: 4, tins: 8, packs: 3, banks: 1}).weak === 'power' && calc({people: 2, bottles: 4, tins: 8, packs: 3, banks: 1}).days === 1);
+console.assert(calc({people: 2, bottles: 2, tins: 8, packs: 3, banks: 1}).weak === 'power' && calc({people: 2, bottles: 2, tins: 8, packs: 3, banks: 1}).days === 1);
 console.assert(calc({people: 4, bottles: 8, tins: 20, packs: 8, banks: 6}).weak === 'water' && calc({people: 4, bottles: 8, tins: 20, packs: 8, banks: 6}).food === 2);
 
 const NAME = {power: 'Power', water: 'Water', food: 'Food'};
@@ -328,8 +334,8 @@ const daysText = d => d + (d === 1 ? ' day' : ' days');
 // What adds one more day of each resource for this household.
 function fix(k, p) {
   if (k === 'power') { const n = Math.ceil(p.people / 2); return 'Charge ' + n + ' more power bank' + (n > 1 ? 's' : '') + '. That adds one day of phone power.'; }
-  if (k === 'water') return 'Store ' + 2 * p.people + ' more 1.5 L bottles of water. That adds one day.';
-  return 'Add ' + 5 * p.people + ' tins, or ' + Math.ceil(2000 * p.people / 1750) + ' packs of pasta or rice. That adds one day.';
+  if (k === 'water') return 'Store ' + p.people + ' more gallon' + (p.people > 1 ? 's' : '') + ' of water. That adds one day.';
+  return 'Add ' + 5 * p.people + ' cans, or ' + Math.ceil(2000 * p.people / 1600) + ' bags of pasta or rice. That adds one day.';
 }
 let now = {days: 1, weak: 'power', people: 2, steps: []};
 
@@ -389,9 +395,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Writes one document under the viewer's own id, built from what is already there. False when this view cannot save.
 async function saveOwn(coll, build) {
   if (!window.claude) {   // public site: no artifact database, so the shared SDK's event store keeps it
-    if (!window.booga) return false;
-    window.booga.track(coll, build({}));   // shortcut: fire-and-forget, a failed send is not shown; use a real endpoint once orders matter
-    return true;
+    return fetch('https://booga-sdk.boogaav.workers.dev/v1/events', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({events: [
+      {app: 'dayx', name: coll, url: location.pathname + location.search, ref: document.referrer || null, vid: window.booga ? window.booga.vid : null, props: JSON.stringify(build({})), ts: Date.now()}]})
+    }).then(r => r.ok, () => false);
   }
   try {
     const [db, user] = await Promise.all([soon(caps.db, 4000), soon(caps.user, 4000)]);
@@ -414,7 +420,7 @@ $('form').addEventListener('submit', async e => {
   $('form').hidden = true; $('done').hidden = false;
   $('d-note').textContent = saved
     ? 'You are on the list. We will email you when the app is ready.'
-    : 'This preview could not save your email, so you are not on the list yet. The plan and the list are yours anyway.';
+    : 'Your email did not save, so you are not on the list yet. The plan and the list are yours anyway.';
 });
 
 // Offers a file through the viewer; shows the fallback line when saving is not possible here.
@@ -431,7 +437,7 @@ async function offer(filename, getData, fallback) {
 }
 $('save-plan').addEventListener('click', () => { ev('plan_save'); offer('day-x-plan.txt', () =>
   ['Day X plan', '', $('d-text').textContent, '', ...now.steps.map((s, i) => (i + 1) + '. ' + s), '',
-   'A rough count: 3 litres of water and 2,000 kcal per person per day, about two phone charges per 10,000 mAh power bank.'].join('\n'),
+   'A rough count: 1 gallon of water and 2,000 kcal per person per day, about two phone charges per 10,000 mAh power bank.'].join('\n'),
   $('d-alt-plan')); });
 const pdf = async () => (await fetch('assets/day-x-pack-list.pdf')).blob();
 $('save').addEventListener('click', () => { ev('list_download', {where: 'plan'}); offer('day-x-pack-list.pdf', pdf, $('d-alt')); });
@@ -448,13 +454,14 @@ const PACKS = [
   ['hygiene', 'Hygiene', 'Hygiene Pack', 'A hanging wash kit for a night away from home.', 25],
   ['pet', 'Pet care', 'Pet Pack', 'Clip everyday pet supplies to your own carrier.', 29]
 ];
+const PAGE = {'all': 'emergency-kit-for-home', 'electronics': 'power-outage-kit', 'utility': 'pocket-survival-kit', 'water': 'emergency-water-kit', 'aid': 'small-first-aid-kit', 'food': 'emergency-food-kit', 'shelter': 'emergency-shelter-kit', 'hygiene': 'emergency-hygiene-kit', 'pet': 'pet-emergency-kit'};
 const SHOT = {electronics: 'opened', shelter: 'camp', food: 'menu', all: 'together'};   // packs shown unpacked from another render
 // The bundle: every pack at once, priced under the sum of the eight.
 const ALL = ['all', 'Everything', 'Whole Pack', 'All eight packs together: the box, the rucksack and what goes inside, ready to carry.', 549];
 const SUM = PACKS.reduce((n, p) => n + p[4], 0);
 $('packs').innerHTML = [ALL].concat(PACKS).map(([id, cat, name, line, price], i) =>
   '<article class="pack' + (id === 'all' ? ' all' : '') + '"><img src="assets/' + (SHOT[id] || id) + '.webp" alt="' + name + '" loading="lazy">' +
-  '<div><p class="cat">' + cat + (id === 'all' ? ' <span class="chip">Save $' + (SUM - price) + '</span>' : i === 1 ? ' <span class="chip">Start here</span>' : '') + '</p><h3>' + name + '</h3><p>' + line + '</p></div>' +
+  '<div><p class="cat">' + cat + (id === 'all' ? ' <span class="chip">Save $' + (SUM - price) + '</span>' : i === 1 ? ' <span class="chip">Start here</span>' : '') + '</p><h3><a href="' + PAGE[id] + '.html">' + name + '</a></h3><p>' + line + '</p></div>' +
   '<div class="buy"><span class="price">$' + price + '</span><button class="btn sm" type="button" data-buy="' + id + '">Reserve</button></div></article>').join('');
 
 let buying = null;   // the pack whose reserve step is open
@@ -479,10 +486,11 @@ $('order').addEventListener('submit', async e => {
   $('o-send').disabled = true; $('o-send').textContent = 'Saving';
   const pack = buying;
   const saved = await saveOwn('orders', prev => ({email, packs: Object.assign({}, prev.packs, {[pack[0]]: pack[4]}), at: new Date().toISOString()}));
-  $('o-row').hidden = true; $('o-note').hidden = false;
+  $('o-row').hidden = saved; $('o-note').hidden = false;
   $('o-note').textContent = saved
     ? pack[2] + ' reserved for free. We will email you when it is ready to ship.'
-    : 'This preview could not save your reservation, so nothing is reserved yet.';
+    : 'That did not save, so nothing is reserved yet. Check your connection and try again.';
+  if (!saved) { $('o-send').disabled = false; $('o-send').textContent = 'Reserve for free'; }
   if (saved) { const b = document.querySelector('[data-buy="' + pack[0] + '"]'); b.textContent = 'Reserved'; b.disabled = true; }
 });
 </script>
